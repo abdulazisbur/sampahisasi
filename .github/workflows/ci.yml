@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install workspace deps
+        run: |
+          cd apps/api && npm ci
+          cd ../../apps/dashboard && npm ci
+
+      - name: Run npm audit (api)
+        run: |
+          cd apps/api
+          npm audit --audit-level=moderate || true
+
+      - name: Build API
+        run: |
+          cd apps/api
+          npm run build
+
+      - name: Build Dashboard
+        run: |
+          cd apps/dashboard
+          npm run build
+
+      - name: Fail if compiled artifacts are committed
+        run: |
+          # Fail if any file under apps/*/dist is tracked
+          if git ls-files --error-unmatch 'apps/api/dist/**' >/dev/null 2>&1; then
+            echo 'Found committed apps/api/dist files — remove them from repo.'
+            exit 1
+          fi
+          if git ls-files --error-unmatch 'apps/dashboard/dist/**' >/dev/null 2>&1; then
+            echo 'Found committed apps/dashboard/dist files — remove them from repo.'
+            exit 1
+          fi

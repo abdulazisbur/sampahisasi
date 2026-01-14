@@ -1,0 +1,13 @@
+# Ignore local env and build artifacts
+.env
+apps/api/.env
+
+# Ignore build artifacts
+apps/api/dist/
+apps/dashboard/dist/
+
+# Node modules
+**/node_modules/
+
+# OS files
+.DS_Store

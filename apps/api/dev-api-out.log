@@ -1,0 +1,44 @@
+
+> sampahisasi-api@1.0.0 dev
+> tsx watch src/index.ts
+
+[WebSocket] Server initialized
+
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║   🌿 SampahIsasi API Server                               ║
+║                                                           ║
+║   REST API:    http://localhost:3001                      ║
+║   WebSocket:   ws://localhost:3001                        ║
+║                                                           ║
+║   Endpoints:                                              ║
+║   - GET  /health                                          ║
+║   - GET  /api/classifications                             ║
+║   - POST /api/classifications                             ║
+║   - GET  /api/statistics/summary                          ║
+║   - GET  /api/statistics/weekly                           ║
+║   - GET  /api/system/status                               ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+  
+08.35.40 [tsx] Return key Restarting...
+c[WebSocket] Server initialized
+
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║   🌿 SampahIsasi API Server                               ║
+║                                                           ║
+║   REST API:    http://localhost:3001                      ║
+║   WebSocket:   ws://localhost:3001                        ║
+║                                                           ║
+║   Endpoints:                                              ║
+║   - GET  /health                                          ║
+║   - GET  /api/classifications                             ║
+║   - POST /api/classifications                             ║
+║   - GET  /api/statistics/summary                          ║
+║   - GET  /api/statistics/weekly                           ║
+║   - GET  /api/system/status                               ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+  
+Terminate batch job (Y/N)? Terminate batch job (Y/N)? 
